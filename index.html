@@ -3,7 +3,8 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, viewport-fit=cover">
-<title>2027 is missing you</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2715%27 fill=%27%23380710%27/%3E%3Cpath d=%27M32 51 13 32 C2 19 19 8 32 23 C45 8 62 19 51 32 Z%27 fill=%27%23ff4164%27/%3E%3C/svg%3E">
+<title>2027 is missing you Juwita</title>
 <style>
   audio {
   position: fixed;
@@ -80,9 +81,9 @@ canvas { width: min(100vw, 56.25dvh); height: auto; display: block }
     top: 0;
     left: 0;
     width: 100vw;
-    height: calc(100vh - 88px - env(safe-area-inset-bottom, 0px));
-    height: calc(100dvh - 88px - env(safe-area-inset-bottom, 0px));
-    object-fit: contain;
+    height: calc(100vh - 76px - env(safe-area-inset-bottom, 0px));
+    height: calc(100dvh - 76px - env(safe-area-inset-bottom, 0px));
+    object-fit: fill;
   }
   .music-player {
     bottom: max(12px, env(safe-area-inset-bottom, 0px));
@@ -2017,11 +2018,21 @@ var type = (t, y, x, o) => {
           : 1e-3,
   });
 };
-var brand = (a) =>
-  text("Irpan", HH * 0.845, a * 0.62, {
-    f: "300 50px Mono",
-    sp: 5,
-  });
+var logoImage = new Image();
+logoImage.src = "logo-baru.png";
+var brand = (a) => {
+  if (a <= 0.004) return;
+  if (!logoImage.complete || !logoImage.naturalWidth) {
+    text("Irpan", HH * 0.845, a * 0.62, { f: "300 50px Mono", sp: 5 });
+    return;
+  }
+  X.save();
+  X.globalAlpha = cl(a) * 0.9;
+  X.globalCompositeOperation = "screen";
+  const size = 300;
+  X.drawImage(logoImage, (WW - size) / 2, HH * 0.845 - size / 2, size, size);
+  X.restore();
+};
 var STAR = [...Array(110)].map((_, i) => [
   (i * 0.61803) % 1,
   (i * 0.75488 + 0.13) % 1,
@@ -3608,6 +3619,7 @@ var blurry = (c, w, h) => {
   c.globalAlpha = 1;
   c.globalCompositeOperation = "source-over";
 };
+await logoImage.decode().catch(() => {});
 X.scale(SC, SC);
 document.body.append(out);
 await Promise.all(
