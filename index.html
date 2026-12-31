@@ -3,7 +3,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, viewport-fit=cover">
-<title>2027 is missing you · slovami.uz</title>
+<title>2027 is missing you</title>
 <style>
   audio {
   position: fixed;
@@ -70,6 +70,24 @@ canvas { width: min(100vw, 56.25dvh); height: auto; display: block }
   color: white;
   cursor: pointer;
   box-shadow: 0 0 14px #ff174688;
+}
+
+/* Mobile layout: keep the entire animation visible. */
+@media (max-width: 600px) {
+  body { height: 100vh; height: 100dvh; }
+  body > canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: calc(100vh - 88px - env(safe-area-inset-bottom, 0px));
+    height: calc(100dvh - 88px - env(safe-area-inset-bottom, 0px));
+    object-fit: contain;
+  }
+  .music-player {
+    bottom: max(12px, env(safe-area-inset-bottom, 0px));
+    width: min(340px, calc(100vw - 24px));
+  }
 }
 </style>
 <script>
